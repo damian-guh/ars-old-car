@@ -45,25 +45,3 @@ export const LogoWrapper = styled.div`
     grid-column: 1/2;
   }
 `;
-
-export const QuickNewsSection = styled.section`
-  @keyframes colorPulse {
-    0% {
-      color: ${({ theme }) => theme.colors.red};
-    }
-    70% {
-      color: ${({ theme }) => theme.colors.white};
-    }
-    100% {
-      color: ${({ theme }) => theme.colors.red};
-    }
-  }
-
-  width: 100vw;
-  height: 90px;
-  grid-column: 1/3;
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  animation: colorPulse 2s infinite;
-  background-color: ${({ theme }) => theme.colors.headerGray};
-  text-align: center;
-`;

@@ -4,7 +4,7 @@ import { Formik, useField } from 'formik';
 import { getAuth, signInAnonymously } from 'firebase/auth';
 import ReCAPTCHA from 'react-google-recaptcha';
 import * as Yup from 'yup';
-import { setCookies, checkCookies } from 'cookies-next';
+import { setCookie, hasCookie } from 'cookies-next/client';
 import {
   StyledForm as Form,
   StyledInput,
@@ -86,11 +86,11 @@ const StartSection = ({
   };
 
   useEffect(() => {
-    if (checkCookies('quiz-username')) {
+    if (hasCookie('quiz-username')) {
       setFormDisabled(true);
       if (router.pathname.includes('zuk')) router.push('/quiz/zuk/1');
     }
-  }, [checkCookies('quiz-username')]);
+  }, [hasCookie('quiz-username')]);
 
   return (
     <>
@@ -113,7 +113,7 @@ const StartSection = ({
               setFormValues(values);
               recaptchaRef.current.execute();
             }
-            setCookies('quiz-username', values.name, {
+            setCookie('quiz-username', values.name, {
               secure: true,
               expires: getTomorrowDate(),
             });
@@ -150,15 +150,6 @@ const StartSection = ({
       )}
     </>
   );
-};
-
-Input.defaultProps = {
-  value: undefined,
-  color: undefined,
-};
-
-StartSection.defaultProps = {
-  color: undefined,
 };
 
 export default StartSection;

@@ -1,5 +1,4 @@
 export const APP_NAME = 'Ars Old Car';
-export const APP_AUTHOR = 'Damian Głuch';
 export const APP_DESC =
   'Nieoczywiste muzeum, rodzinne miejsce miłośników motoryzacji, w niebanalny sposób ukazujące świat odchodzącej historii pojazdów, które możemy oglądać praktycznie już tylko w takich miejscach';
 
@@ -121,9 +120,6 @@ export const LATITUDE =
   process.env.NODE_ENV === 'production' ? 50.7479 : 50.8904;
 export const LONGITUDE =
   process.env.NODE_ENV === 'production' ? 20.4697 : 20.6278;
-
-export const OPENING_MUSEUM_HOUR = 10;
-export const CLOSING_MUSEUM_HOUR = 16;
 
 export const PRICING_SECTION_TEXT = [
   {

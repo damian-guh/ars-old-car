@@ -38,51 +38,48 @@ const Nearby = () => {
 
   return (
     <>
-      <>
-        <NearbyTitleSectionWrapper>
-          <NearbySectionTitle>Zaplanuj wycieczkę z Nami</NearbySectionTitle>
-          <NearbyDesc>
-            Zapraszamy do Nas wszystkich fanów motoryzacji, ale nie tylko. Jeśli
-            chcesz spędzić w okolicy cały dzień, weekend lub wręcz kilka dni
-            zorganizujemy dla Ciebie program atrakcji i pokażemy Ci miejsca,
-            które nie zawsze są oczywistym wyborem. Napisz do Nas lub zadzwoń.
-            Podaj tylko datę pobytu, ilość osób i ich wiek, a resztą się już
-            zajmiemy.
-          </NearbyDesc>
-        </NearbyTitleSectionWrapper>
-        <Wrapper>
-          {NEARBY_DATA.map(({ title, distance, image, link }) => (
-            <ItemWrapper key={title}>
-              <ImageWrapper>
-                <StyledImage
-                  src={image}
-                  onClick={handleModal}
-                  layout='fill'
-                  quality={95}
-                  placeholder='blur'
-                  objectFit='cover'
-                  id={title}
-                  alt={title}
-                />
-              </ImageWrapper>
-              <InfoSectionWrapper>
-                <NearbyTitle>
-                  {title} - tylko {distance} od ARS OLD CAR
-                </NearbyTitle>
-                <MoreInfoLink href={link} target='_blank' rel='noreferrer'>
-                  Więcej informacji
-                </MoreInfoLink>
-              </InfoSectionWrapper>
-            </ItemWrapper>
-          ))}
-        </Wrapper>
-        <ImageModal
-          isModalOpen={isModalOpen}
-          setModalOpen={setModalOpen}
-          clickedImage={clickedImage}
-          allImages={allImages}
-        />
-      </>
+      <NearbyTitleSectionWrapper>
+        <NearbySectionTitle>Zaplanuj wycieczkę z Nami</NearbySectionTitle>
+        <NearbyDesc>
+          Zapraszamy do Nas wszystkich fanów motoryzacji, ale nie tylko. Jeśli
+          chcesz spędzić w okolicy cały dzień, weekend lub wręcz kilka dni
+          zorganizujemy dla Ciebie program atrakcji i pokażemy Ci miejsca, które
+          nie zawsze są oczywistym wyborem. Napisz do Nas lub zadzwoń. Podaj
+          tylko datę pobytu, ilość osób i ich wiek, a resztą się już zajmiemy.
+        </NearbyDesc>
+      </NearbyTitleSectionWrapper>
+      <Wrapper>
+        {NEARBY_DATA.map(({ title, distance, image, link }) => (
+          <ItemWrapper key={title}>
+            <ImageWrapper>
+              <StyledImage
+                src={image}
+                onClick={handleModal}
+                layout='fill'
+                quality={95}
+                placeholder='blur'
+                objectFit='cover'
+                id={title}
+                alt={title}
+              />
+            </ImageWrapper>
+            <InfoSectionWrapper>
+              <NearbyTitle>
+                {title} - tylko {distance} od ARS OLD CAR
+              </NearbyTitle>
+              <MoreInfoLink href={link} target='_blank' rel='noreferrer'>
+                Więcej informacji
+              </MoreInfoLink>
+            </InfoSectionWrapper>
+          </ItemWrapper>
+        ))}
+      </Wrapper>
+      <ImageModal
+        isModalOpen={isModalOpen}
+        setModalOpen={setModalOpen}
+        clickedImage={clickedImage}
+        allImages={allImages}
+      />
     </>
   );
 };

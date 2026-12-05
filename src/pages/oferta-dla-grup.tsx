@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+import type { GetStaticProps } from 'next';
 import Layout from 'components/Layout';
 import { useState, MouseEvent } from 'react';
 import Image from 'next/legacy/image';
@@ -96,7 +99,15 @@ const handleVideoClick = (event: MouseEvent<HTMLVideoElement>) => {
   }
 };
 
-const OfferForSchoolsPage = () => {
+export const getStaticProps: GetStaticProps<{ hasVideo: boolean }> = () => ({
+  props: {
+    hasVideo: fs.existsSync(
+      path.join(process.cwd(), 'public', '2cv-movie-advert.mp4')
+    ),
+  },
+});
+
+const OfferForSchoolsPage = ({ hasVideo }: { hasVideo: boolean }) => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [clickedImage, setClickedImage] = useState<
     (EventTarget & { src: string; alt: string; id: string }) | null
@@ -235,13 +246,15 @@ const OfferForSchoolsPage = () => {
         </TextSectionWrapper>
         <div>
           <ImagesWrapper>
-            <video
-              onClick={(event) => handleVideoClick(event)}
-              src='/2cv-movie-advert.mp4'
-              controls
-            >
-              Twoja przeglądarka nie wspiera filmów
-            </video>
+            {hasVideo ? (
+              <video
+                onClick={(event) => handleVideoClick(event)}
+                src='/2cv-movie-advert.mp4'
+                controls
+              >
+                Twoja przeglądarka nie wspiera filmów
+              </video>
+            ) : null}
             {images.map(({ asset }) => (
               <ImageWrapper key={asset[0].id}>
                 <Image

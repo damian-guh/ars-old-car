@@ -12,7 +12,7 @@ import {
   QuizInfoSpan,
 } from 'components/Quiz/Quiz.style';
 import CHILDREN_QUESTIONS from 'utils/constants/quizQuestions/childrenQuestions';
-import { setCookies, checkCookies } from 'cookies-next';
+import { setCookie, hasCookie } from 'cookies-next/client';
 import getTomorrowDate from 'helpers/getTomorrowDate';
 import isAllAnswersExist from 'helpers/isAllAnswersExist';
 
@@ -26,12 +26,12 @@ const handleAnswer = (
   const { value } = event.target;
   const cookieKey = `quiz-answer-children-`;
   const cookieAnswer = `${cookieKey}${router.query.id}`;
-  setCookies(cookieAnswer, value, {
+  setCookie(cookieAnswer, value, {
     secure: true,
     expires: getTomorrowDate(),
   });
-  setCookies('quiz-children', '', { secure: true, expires: getTomorrowDate() });
-  setAnswerExist(checkCookies(cookieAnswer));
+  setCookie('quiz-children', '', { secure: true, expires: getTomorrowDate() });
+  setAnswerExist(hasCookie(cookieAnswer));
   if (isAllAnswersExist(CHILDREN_QUESTIONS.length, cookieKey))
     router.push('/quiz/koniec');
 };

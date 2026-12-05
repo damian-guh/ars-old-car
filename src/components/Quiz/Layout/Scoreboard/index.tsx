@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import useQuizScore from 'hooks/useQuizScore';
 import useCheckQuizUsernameCookie from 'hooks/useCheckQuizUsernameCookie';
 import { Wrapper } from 'components/Quiz/Layout/Scoreboard/Scoreboard.style';
-import { getCookie, checkCookies } from 'cookies-next';
+import { getCookie, hasCookie } from 'cookies-next/client';
 
 const Scoreboard = () => {
   useCheckQuizUsernameCookie();
@@ -35,7 +35,7 @@ const Scoreboard = () => {
       <p>
         Dla dzieci{' '}
         <strong>
-          {checkCookies('quiz-children')
+          {hasCookie('quiz-children')
             ? `${childrenQuizScore.score}/${childrenQuizScore.maxScore}`
             : 'Nie rozpoczęto'}
         </strong>
@@ -43,7 +43,7 @@ const Scoreboard = () => {
       <p>
         Dla kobiet{' '}
         <strong>
-          {checkCookies('quiz-woman')
+          {hasCookie('quiz-woman')
             ? `${womanQuizScore.score}/${womanQuizScore.maxScore}`
             : 'Nie rozpoczęto'}
         </strong>
@@ -51,7 +51,7 @@ const Scoreboard = () => {
       <p>
         Dla fanów F1{' '}
         <strong>
-          {checkCookies('quiz-f1')
+          {hasCookie('quiz-f1')
             ? `${f1QuizScore.score}/${f1QuizScore.maxScore}`
             : 'Nie rozpoczęto'}
         </strong>
@@ -59,21 +59,21 @@ const Scoreboard = () => {
       <p>
         Dla młodzieży{' '}
         <strong>
-          {checkCookies('quiz-youth')
+          {hasCookie('quiz-youth')
             ? `${youthQuizScore.score}/${youthQuizScore.maxScore}`
             : 'Nie rozpoczęto'}
         </strong>
       </p>
-      {(!checkCookies('quiz-children') ||
-        !checkCookies('quiz-woman') ||
-        !checkCookies('quiz-f1') ||
-        !checkCookies('quiz-youth')) &&
-        !checkCookies('quiz-zuk') &&
+      {(!hasCookie('quiz-children') ||
+        !hasCookie('quiz-woman') ||
+        !hasCookie('quiz-f1') ||
+        !hasCookie('quiz-youth')) &&
+        !hasCookie('quiz-zuk') &&
         'Nie ukończono wszystkich kategorii, wróć do strony startowej i wybierz kolejną kategorię'}
       <p>
         Żuk Quiz{' '}
         <strong>
-          {checkCookies('quiz-zuk')
+          {hasCookie('quiz-zuk')
             ? `${zukQuizScore.score}/${zukQuizScore.maxScore}`
             : 'Nie rozpoczęto'}
         </strong>

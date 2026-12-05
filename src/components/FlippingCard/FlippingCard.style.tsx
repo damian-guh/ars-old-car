@@ -61,8 +61,8 @@ export const FlippingCardBack = styled(FlippingCardFace)<{
   justify-content: center;
   gap: 10px;
   padding: 10px;
-  font-size: ${({ theme, isHasImage }) =>
-    isHasImage || isHasImage === undefined
+  font-size: ${({ theme, $isHasImage }) =>
+    $isHasImage || $isHasImage === undefined
       ? theme.fontSizes.initial
       : theme.fontSizes.xs};
 `;

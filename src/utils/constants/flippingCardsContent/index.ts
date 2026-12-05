@@ -1,22 +1,8 @@
-import weeding2CVImage from '../../../../public/2cv-slub.jpg';
 import companyEventsImage from '../../../../public/imprezy-firmowe.jpg';
-import exclusiveCarImage from '../../../../public/obrazy-aut-ekskluzywnych.jpg';
 import sculptureImage from '../../../../public/rzezba.jpeg';
 import paintingImage from '../../../../public/malarstwo-olejne.jpg';
 import checinyImage from '../../../../public/zamek-noc.jpg';
 import canoesImage from '../../../../public/kajak.png';
-
-// eslint-disable-next-line import/prefer-default-export
-export const FLIPPING_CARD_WEEDING2CV = {
-  image: weeding2CVImage,
-  title: '2CV DO ŚLUBU',
-  text: [
-    ' Zapraszam do skorzystania z samochodu Citroen 2CV z kierowcą do ślubu lub innych okoliczności w województwie Świętokrzyskim i nie tylko!',
-    'Kontakt: 505 747 488',
-    'Mail: emil.wlodarski@wp.pl',
-    'Przy zamówieniu podaj hasło ARS OLD CAR. Zapraszam!',
-  ],
-};
 
 export const FLIPPING_CARD_COMPANY_EVENTS = {
   image: companyEventsImage,
@@ -24,17 +10,6 @@ export const FLIPPING_CARD_COMPANY_EVENTS = {
   text: [
     'Zorganizujemy dla Ciebie imprezę firmową łączącą świetną zabawę z wysiłkiem fizycznym, uchylimy rąbka tajemnicy świata motoryzacji oraz troszeczkę historii średniowiecza.',
     'Zapraszamy: kontakt@arsoldcar.pl, tel. 515 355 533',
-  ],
-};
-
-export const FLIPPING_CARD_EXCLUSIVE_CAR_PICS = {
-  image: exclusiveCarImage,
-  title: 'Obrazy aut ekskluzywnych',
-  text: [
-    'Młoda artystka zakochana w motoryzacji.',
-    'Niezwykle ekspresyjne obrazy rzadko spotykanych aut (niestety z uwagi na cenę).',
-    'Kontakt: wazwojcik@gmail.com',
-    '501 367 088',
   ],
 };
 

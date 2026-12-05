@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { checkCookies } from 'cookies-next';
+import { hasCookie } from 'cookies-next/client';
 
 const useCheckQuizUsernameCookie = () => {
   const router = useRouter();
 
   useEffect(() => {
-    if (!checkCookies('quiz-username')) {
+    if (!hasCookie('quiz-username')) {
       router.push('/quiz/');
     }
   }, []);
