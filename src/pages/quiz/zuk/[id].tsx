@@ -12,7 +12,7 @@ import {
   QuizInfoSpan,
 } from 'components/Quiz/Quiz.style';
 import ZUK_QUESTIONS from 'utils/constants/quizQuestions/zukQuestions';
-import { setCookies, checkCookies, getCookie } from 'cookies-next';
+import { setCookie, hasCookie, getCookie } from 'cookies-next/client';
 import getTomorrowDate from 'helpers/getTomorrowDate';
 import isAllAnswersExist from 'helpers/isAllAnswersExist';
 
@@ -26,12 +26,12 @@ const handleAnswer = (
   const { value } = event.target;
   const cookieKey = `quiz-answer-zuk-`;
   const cookieAnswer = `${cookieKey}${router.query.id}`;
-  setCookies(cookieAnswer, value, {
+  setCookie(cookieAnswer, value, {
     secure: true,
     expires: getTomorrowDate(),
   });
-  setCookies('quiz-zuk', '', { secure: true, expires: getTomorrowDate() });
-  setAnswerExist(checkCookies(cookieAnswer));
+  setCookie('quiz-zuk', '', { secure: true, expires: getTomorrowDate() });
+  setAnswerExist(hasCookie(cookieAnswer));
   if (isAllAnswersExist(ZUK_QUESTIONS.length, cookieKey))
     router.push('/quiz/koniec');
   router.push(`/quiz/zuk/${Number(router.query.id) + 1}`);
@@ -43,11 +43,9 @@ const QuizAnswerButtons = ({ answers }: ButtonsProps) => {
 
   if (isAnswerExist)
     return (
-      <>
-        <QuizInfoSpan>
-          Twoja odpowiedź to: {getCookie(`quiz-answer-zuk-${router.query.id}`)}
-        </QuizInfoSpan>
-      </>
+      <QuizInfoSpan>
+        Twoja odpowiedź to: {getCookie(`quiz-answer-zuk-${router.query.id}`)}
+      </QuizInfoSpan>
     );
 
   return (

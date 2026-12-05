@@ -7,30 +7,12 @@ module.exports = {
   },
   reactStrictMode: true,
   images: {
-    domains: [
-      'www.datocms-assets.com',
-      'localhost',
-      'arsoldcar.pl',
-      'dev.arsoldcar.pl',
-      'images.unsplash.com',
+    remotePatterns: [
+      { protocol: 'https', hostname: 'www.datocms-assets.com' },
+      { protocol: 'http', hostname: 'localhost' },
+      { protocol: 'https', hostname: 'arsoldcar.pl' },
+      { protocol: 'https', hostname: 'dev.arsoldcar.pl' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
-  },
-  webpack(config) {
-    config.module.rules.push({
-      test: /\.svg$/,
-      use: [
-        {
-          loader: '@svgr/webpack',
-          options: {
-            svgoConfig: {
-              plugins: [{ cleanupIDs: false }],
-              ref: true,
-            },
-          },
-        },
-      ],
-    });
-
-    return config;
   },
 };

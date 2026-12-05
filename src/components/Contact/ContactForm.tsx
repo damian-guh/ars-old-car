@@ -149,12 +149,4 @@ const ContactForm = () => {
   );
 };
 
-Input.defaultProps = {
-  type: null,
-};
-
-TextArea.defaultProps = {
-  type: null,
-};
-
 export default ContactForm;

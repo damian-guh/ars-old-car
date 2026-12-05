@@ -20,9 +20,9 @@ type Assets = [
       {
         id: string;
         url: string;
-      }
+      },
     ];
-  }
+  },
 ];
 
 export const getStaticProps: GetStaticProps = async () => {

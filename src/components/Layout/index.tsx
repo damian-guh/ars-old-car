@@ -1,4 +1,4 @@
-import React, { createContext, useState } from 'react';
+import React, { createContext, useMemo, useState } from 'react';
 import styled from 'styled-components';
 import Theme from 'components/Theme';
 import Header from 'components/Layout/Header';
@@ -32,14 +32,16 @@ type Props = {
 };
 
 type BurgerContextType =
-  | [boolean, React.Dispatch<React.SetStateAction<boolean>>]
-  | [null, null];
+  [boolean, React.Dispatch<React.SetStateAction<boolean>>] | [null, null];
 
 export const BurgerContext = createContext<BurgerContextType>([null, null]);
 
-const Layout = ({ children }: Props) => {
+const Layout = ({ children = null }: Props) => {
   const [isMenuOpen, toggleMenu] = useState(false);
-  const BurgerContextValue: BurgerContextType = [isMenuOpen, toggleMenu];
+  const BurgerContextValue = useMemo<BurgerContextType>(
+    () => [isMenuOpen, toggleMenu],
+    [isMenuOpen]
+  );
   return (
     <Theme>
       <BurgerContext.Provider value={BurgerContextValue}>
@@ -51,10 +53,6 @@ const Layout = ({ children }: Props) => {
       </BurgerContext.Provider>
     </Theme>
   );
-};
-
-Layout.defaultProps = {
-  children: null,
 };
 
 export default Layout;

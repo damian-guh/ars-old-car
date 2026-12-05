@@ -3,7 +3,12 @@
     "browser": true,
     "es2021": true
   },
-  "extends": ["plugin:react/recommended", "airbnb", "prettier"],
+  "extends": [
+    "plugin:react/recommended",
+    "airbnb",
+    "plugin:@next/next/recommended",
+    "prettier"
+  ],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "ecmaFeatures": {
@@ -28,6 +33,7 @@
     "import/no-unresolved": 0,
     "import/extensions": 0,
     "no-nested-ternary": "warn",
+    "react/function-component-definition": 0,
     "react/jsx-filename-extension": [
       2,
       {

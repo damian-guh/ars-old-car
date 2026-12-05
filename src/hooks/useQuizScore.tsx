@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from 'react';
-import { getCookie, setCookies, getCookies } from 'cookies-next';
+import { getCookie, setCookie, getCookies } from 'cookies-next/client';
 import getTomorrowDate from 'helpers/getTomorrowDate';
 import CHILDREN_QUESTIONS from 'utils/constants/quizQuestions/childrenQuestions';
 import F1_QUESTIONS from 'utils/constants/quizQuestions/f1Questions';
@@ -111,15 +111,16 @@ const useQuizScore = () => {
   };
 
   useEffect(() => {
+    const cookies = getCookies() ?? {};
     quizzes.forEach((quiz) => {
-      if (`quiz-${quiz.category}` in getCookies()) {
+      if (`quiz-${quiz.category}` in cookies) {
         checkAnswerAndSetScore(quiz.questions, quiz.category);
       }
     });
   }, []);
 
   useEffect(() => {
-    setCookies('quiz-score', score, {
+    setCookie('quiz-score', score, {
       secure: true,
       expires: getTomorrowDate(),
     });

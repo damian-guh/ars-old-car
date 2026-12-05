@@ -39,7 +39,10 @@ yarn-error.log*
 
 #eslint
 .eslintcache
--e 
+
+# typescript
+*.tsbuildinfo
+
 # Uploaded chat assets
 public/assets/
 

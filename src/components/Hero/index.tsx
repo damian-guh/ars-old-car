@@ -69,19 +69,17 @@ const ImageOrCarousel = ({
 
 const Hero = ({ images, title, desc }: Props) => {
   const carousel = (
-    <>
-      <Carousel>
-        {USERS_REVIEWS.map(({ name, review, id }) => ({
-          id,
-          content: (
-            <ReviewWrapper key={id}>
-              <h3>{name}</h3>
-              <p>{review}</p>
-            </ReviewWrapper>
-          ),
-        }))}
-      </Carousel>
-    </>
+    <Carousel>
+      {USERS_REVIEWS.map(({ name, review, id }) => ({
+        id,
+        content: (
+          <ReviewWrapper key={id}>
+            <h3>{name}</h3>
+            <p>{review}</p>
+          </ReviewWrapper>
+        ),
+      }))}
+    </Carousel>
   );
 
   const elements: ImageOrCarouselProps[] = images.map((image, index) => ({

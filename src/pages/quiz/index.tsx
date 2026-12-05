@@ -35,18 +35,10 @@ const QuizPage: NextPage = () => (
         </p>
         <p>5. Wróć z powrotem tutaj i wybierz kolejną kategorie</p>
       </div>
-      <Link href='/quiz/dzieci'>
-        <a>Dla dzieci</a>
-      </Link>
-      <Link href='/quiz/kobiety'>
-        <a>Dla kobiet</a>
-      </Link>
-      <Link href='/quiz/mlodziez'>
-        <a>Dla młodzieży</a>
-      </Link>
-      <Link href='/quiz/fani-f1'>
-        <a>Dla fanów F1</a>
-      </Link>
+      <Link href='/quiz/dzieci'>Dla dzieci</Link>
+      <Link href='/quiz/kobiety'>Dla kobiet</Link>
+      <Link href='/quiz/mlodziez'>Dla młodzieży</Link>
+      <Link href='/quiz/fani-f1'>Dla fanów F1</Link>
     </Wrapper>
   </Layout>
 );
