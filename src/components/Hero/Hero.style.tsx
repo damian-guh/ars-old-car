@@ -91,36 +91,6 @@ export const HeroImageWrapper = styled.div`
   height: calc(100vh - ${HEADER_HEIGHT});
 `;
 
-export const HeroPostsWrapper = styled.section`
-  display: flex;
-  flex-direction: column;
-  gap: 25px 0;
-
-  @media screen and ${({ theme }) => theme.screenSizes.lg} {
-    flex-direction: row;
-    gap: 0 100px;
-  }
-
-  @media screen and ${({ theme }) => theme.screenSizes.xl} {
-    gap: 0 150px;
-  }
-`;
-
-export const HeroSaleOffer = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(23, 23, 22, 0.95);
-  padding: 20px;
-  gap: 5px;
-  cursor: pointer;
-`;
-
-export const HeroSaleOfferTitle = styled.h3`
-  color: red;
-`;
-
 export const ReviewTitle = styled.h2`
   font-size: ${({ theme }) => theme.fontSizes.xl};
   background-color: ${({ theme }) => theme.colors.headerGray};

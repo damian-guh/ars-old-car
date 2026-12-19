@@ -288,4 +288,8 @@ const PamiatkiPage: NextPage = () => {
   );
 };
 
+export const getStaticProps = async () => ({
+  notFound: true,
+});
+
 export default PamiatkiPage;

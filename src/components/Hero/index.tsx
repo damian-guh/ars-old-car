@@ -1,6 +1,5 @@
 import React from 'react';
 import Image, { ImageProps } from 'next/legacy/image';
-import Link from 'next/link';
 import Carousel from 'components/Carousel';
 import {
   HeroWrapper,
@@ -11,9 +10,6 @@ import {
   HeroTextAndButtonsWrapper,
   HeroActionButton,
   HeroActionButtonsWrapper,
-  HeroSaleOffer,
-  HeroPostsWrapper,
-  HeroSaleOfferTitle,
   ReviewTitle,
   ReviewWrapper,
 } from 'components/Hero/Hero.style';
@@ -103,31 +99,6 @@ const Hero = ({ images, title, desc }: Props) => {
         />
       ))}
       <HeroTextAndButtonsWrapper>
-        <HeroPostsWrapper>
-          <Link href='/kalendarium'>
-            <HeroSaleOffer>
-              <HeroSaleOfferTitle>KALENDARIUM</HeroSaleOfferTitle>
-              <HeroSaleOfferTitle>ARS OLD CAR 2026</HeroSaleOfferTitle>
-            </HeroSaleOffer>
-          </Link>
-          <a
-            href='https://drive.google.com/file/d/1R3gDwGAJnDpV-138A8Zex5mgdZHDBvFw/view?usp=sharing'
-            target='_blank'
-            rel='noreferrer'
-          >
-            <HeroSaleOffer>
-              <HeroSaleOfferTitle>
-                🎵Posłuchaj naszej piosenki!
-              </HeroSaleOfferTitle>
-            </HeroSaleOffer>
-          </a>
-          <a href='https://endlessstudio.pl' target='_blank' rel='noreferrer'>
-            <HeroSaleOffer>
-              <HeroSaleOfferTitle>Jesteśmy producentem</HeroSaleOfferTitle>
-              <HeroSaleOfferTitle>ATRAKCJI VR</HeroSaleOfferTitle>
-            </HeroSaleOffer>
-          </a>
-        </HeroPostsWrapper>
         <HeroActionButtonsWrapper>
           <HeroActionButton
             href='https://www.google.com/maps/place/Ars+Old+Car/@50.7478915,20.4697656,15z/data=!4m5!3m4!1s0x0:0x16c188f0f4675b70!8m2!3d50.7478915!4d20.4697656'
