@@ -55,11 +55,6 @@ export const NAV_ITEMS = [
     ],
   },
   {
-    title: 'Pamiątki',
-    customUrl: null,
-    subtitles: [],
-  },
-  {
     title: 'Świat VR',
     customUrl: null,
     subtitles: [],
